@@ -1,0 +1,86 @@
+---
+# Remove Oracle environment from DB server
+- name: Shudown and remove Oracle resources on DB server
+  hosts: oracle
+  gather_facts: False
+  vars_files:
+    - roles/linux/defaults/main.yml
+    - roles/oracle/defaults/main.yml
+  tasks:
+    - name: Call Oracle decommision tasks block
+      include_role:
+        name: linux
+        tasks_from: ora_decommission.yml
+  tags:
+    - ora_remove
+
+# Set ONTAP facts for on-prem volumes/luns
+- name: Delete all on-prem database volumes
+  collections:
+    - netapp.ontap
+  connection: local
+  hosts: ontap
+  gather_facts: False
+  vars_files:
+    - roles/ontap/defaults/main.yml
+  tasks:
+    - name: Call on-prem set fact tasks block
+      when: ontap_platform == 'on-prem'
+      include_role:
+        name: ontap
+        tasks_from: on-prem_set_fact.yml
+  tags:
+    - ontap_on-prem_delete
+
+# Set ONTAP facts for aws-fsx volumes/luns
+- name: Delete all aws-fsx database volumes
+  collections:
+    - netapp.ontap
+  connection: local
+  hosts: ontap
+  gather_facts: False
+  vars_files:
+    - roles/ontap/defaults/main.yml
+  tasks:
+    - name: Call aws-fsx set fact tasks block
+      when: ontap_platform == 'aws-fsx'
+      include_role:
+        name: ontap
+        tasks_from: aws-fsx_set_fact.yml
+  tags:
+    - ontap_aws-fsx_delete
+
+- name: Delete all on-prem database volumes
+  collections:
+    - netapp.ontap
+  connection: local
+  hosts: ontap
+  gather_facts: False
+  vars_files:
+    - roles/ontap/defaults/main.yml
+  tasks:
+    - name: Call delete DB volumes tasks block
+      when: ontap_platform == 'on-prem'
+      include_role:
+        name: ontap 
+        tasks_from: on-prem_purge.yml
+  tags:
+    - ontap_on-prem_delete
+
+- name: Delete all aws-fsx database volumes
+  collections:
+    - netapp.ontap
+  connection: local
+  hosts: ontap
+  gather_facts: False
+  vars_files:
+    - roles/ontap/defaults/main.yml
+  tasks:
+    - name: Call delete DB volumes tasks block
+      when: ontap_platform == 'aws-fsx'
+      include_role:
+        name: ontap
+        tasks_from: aws-fsx_purge.yml
+  tags:
+    - ontap_aws-fsx_delete
+

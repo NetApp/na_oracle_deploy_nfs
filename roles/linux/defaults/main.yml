@@ -1,0 +1,34 @@
+#############################################
+### Linux default configuration variables ###
+#############################################
+
+# Set DB version specific OL rpm: [ oracle-database-server-12cR2-preinstall | oracle-database-preinstall-19c ]
+preinstall_rpm: oracle-database-preinstall-19c
+
+# Oracle storage based on storage type: FS [ oracle_base: /u01/app/oracle, oracle_data:/u02/oradata, oracle_reco:/u03/orareco ]; 
+oracle_base: /u01/app/oracle
+oracle_data: /u02/oradata
+oracle_reco: /u03/orareco
+
+oracle_user: oracle
+oracle_install_group: oinstall
+
+host_datastores_nfs:
+  - {vol_name: "{{ inventory_hostname}}_u01", aggr_name: aggr1, lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}_u02", aggr_name: aggr1, lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}_u03", aggr_name: aggr1, lif: "{{ nfs_lif }}"}
+
+mount_points:
+  - /u01
+  - /u02
+  - /u03
+
+# Up to 75% of node memory size divided by 2mb. Consider how many databases to be hosted on the node and how much ram to be allocated to each DB.
+# Leave it black if hugepage is not needed on the host.
+hugepages_nr:
+
+# Required for SnapCenter agent
+java_version: java-11-openjdk
+
+# Add swap if none detected, default 16G
+swap_blocks: 128

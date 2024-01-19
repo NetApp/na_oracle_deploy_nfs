@@ -1,0 +1,39 @@
+######################################################################
+###### Oracle 19c deployment user configuration variables       ######
+###### Consolidate all variables from ontap, linux and oracle   ######
+######                      AJC 01/19/2024                      ######
+######################################################################
+
+###########################################
+### Ontap env specific config variables ###
+###########################################
+
+# Prerequisite to create three volumes in NetApp storage pool from cloud dashboard with following naming convention: 
+# db_hostname_u01 - Oracle binary
+# db_hostname_u02 - Oracle data
+# db_hostname_u03 - Oracle redo
+# It is important to strictly follow the name convention or the automation will fail. 
+
+# NFS lif ip address to access NetApp storage pool retrieved from cloud dashboard
+nfs_lif: 172.21.126.155
+
+# Client granted to access NetApp storage pool (generally the DB client in VPC CIDR range)
+client_match: 172.21.126.0/24
+
+###########################################
+### Linux env specific config variables ###
+###########################################
+
+redhat_sub_username: acao@netapp.com	       	
+redhat_sub_password: "NetApp!234"
+
+
+####################################################
+### DB env specific install and config variables ###
+####################################################
+
+# Database domain name
+db_domain: solutions.netapp.com
+
+# Set initial password for all required Oracle passwords. Change them after installation.
+initial_pwd_all: NetApp!23
