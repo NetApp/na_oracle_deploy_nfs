@@ -11,5 +11,13 @@
         line: "export ORACLE_SID={{ oracle_sid }}; export ORACLE_HOME={{ oracle_home }};PATH=$PATH:$ORACLE_HOME/bin"
       become: true
       become_user: '{{ oracle_user }}'
+
+    - name: Update oratab to start oracle_sid
+      lineinfile:
+        dest: /etc/oratab
+        regexp: "^{{ oracle_sid }}:{{ oracle_home }}:N"
+        line: "{{ oracle_sid }}:{{ oracle_home }}:Y"
+      become: true
+
   tags:
     - ora_env_config

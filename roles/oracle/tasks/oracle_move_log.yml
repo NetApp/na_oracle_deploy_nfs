@@ -1,0 +1,45 @@
+---
+# ----------------------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------
+# Relocate online log files from data volume to log volume
+# ----------------------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------
+- block:
+    - name: Generate online log move script to target Oracle instance 
+      ansible.builtin.template:
+        src: ora_file_move 
+        dest: '{{ installer_dir }}'
+        owner: '{{ oracle_user }}'
+        group: '{{ oracle_install_group }}'
+        mode: 0755
+      become: true
+      tags:
+        - ora_log_script
+
+    - name: Shutdown DB and move online log files to log volume
+      shell: "{{ installer_dir }}/ora_file_move"
+      become: true
+      become_user: '{{ oracle_user }}'
+      tags:
+        - ora_move_log
+
+    - name: Generate rename script to change online log path
+      ansible.builtin.template:
+        src: ora_file_rename
+        dest: '{{ installer_dir }}'
+        owner: '{{ oracle_user }}'
+        group: '{{ oracle_install_group }}'
+        mode: 0755
+      become: true
+      tags:
+        - ora_rename_log
+
+    - name: Mount DB, rename online log files and open DB
+      shell: "{{ installer_dir }}/ora_file_rename"
+      become: true
+      become_user: '{{ oracle_user }}'
+      tags:
+        - ora_update_log
+
+  tags:
+    - ora_relocate_log

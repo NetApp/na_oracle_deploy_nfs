@@ -1,0 +1,53 @@
+# ----------------------------------------------------------------------------------------------------------------------
+# Stop all Oracle resources to commence env decommission process
+# Shutdown all database processes and unmount the DB volumes
+# ----------------------------------------------------------------------------------------------------------------------
+- block:
+    - name: Shutdown Oracle listener
+      shell: "source /home/{{ oracle_user }}/.bash_profile && lsnrctl stop listener"
+      become: true
+      become_user: '{{ oracle_user }}'
+      tags:
+        - ora_stop_lsnr
+
+    - name: Generate db drop script to target Oracle host
+      ansible.builtin.template:
+        src: ora_drop
+        dest: '{{ installer_dir }}'
+        owner: '{{ oracle_user }}'
+        group: '{{ oracle_install_group }}'
+        mode: 0755
+      become: true
+      tags:
+        - ora_drop_script
+
+    - name: Drop Oracle database on the host
+      shell: "{{ installer_dir }}/ora_drop"
+      become: true
+      become_user: '{{ oracle_user }}'
+      ignore_errors: true
+      tags:
+        - ora_drop_db
+
+    - name: Remove Oracle files in root 
+      ansible.builtin.file:
+        path: '{{ item }}'
+        state: absent
+      become: true
+      with_items:
+        - /etc/oratab
+        - /etc/oraInst.loc
+      tags:
+        - ora_del_files
+
+    - name: Umount NFS file systems on Oracle hosts
+      mount:
+        path: '{{ item }}'
+        state: absent
+      become: true
+      with_items:
+          - '{{ mount_points }}'
+      tags:
+        - ora_umount_vols
+  tags:
+    - ora_remove

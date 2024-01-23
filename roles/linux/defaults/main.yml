@@ -14,9 +14,9 @@ oracle_user: oracle
 oracle_install_group: oinstall
 
 host_datastores_nfs:
-  - {vol_name: "{{ inventory_hostname}}_u01", aggr_name: aggr1, lif: "{{ nfs_lif }}"}
-  - {vol_name: "{{ inventory_hostname}}_u02", aggr_name: aggr1, lif: "{{ nfs_lif }}"}
-  - {vol_name: "{{ inventory_hostname}}_u03", aggr_name: aggr1, lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}-u01", lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}-u02", lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}-u03", lif: "{{ nfs_lif }}"}
 
 mount_points:
   - /u01

@@ -103,28 +103,3 @@
       include_tasks: add_swap.yml
       tags:
         - add_swap
-
-#    - name: Create mount points for NFS file systems / Mount NFS file systems on Oracle hosts
-#      include_tasks: mount_points.yml
-#      tags:
-#        - cre_mount_points
-#        - mount_host_datastores
-
-# ----------------------------------------------------------------------------------------------------------------------
-# Check mount points for NFS file system
-# ----------------------------------------------------------------------------------------------------------------------
-#    - name: Verify NFS Mounts
-#      include_tasks: verify_mounts.yml
-#      tags:
-#        - verify_nfs_mounts
-
-# ----------------------------------------------------------------------------------------------------------------------
-# Create Oracle base directory, Oracle data directory, Oracle recovery directory
-# ----------------------------------------------------------------------------------------------------------------------
-#    - name: Create Oracle base directories
-#      include_tasks: create_database_dir.yml
-#      tags:
-#        - oracle_base
-#        - oracle_data
-#        - oracle_reco
-

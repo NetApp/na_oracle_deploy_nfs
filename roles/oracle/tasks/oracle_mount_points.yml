@@ -2,16 +2,15 @@
 # NFS Specific Mount Points
 - block:
     - name: Create mount points for NFS file systems
-      file:
-        state=directory
-        path="{{ item }}"
+      ansible.builtin.file:
+        state: directory
+        path: "{{ item }}"
       become: true
       with_items:
         - '{{ mount_points }}'
       tags:
-        - cre_mount_points
+        - ora_mount_points
 
-# NFS Specific, Load Balance Oracle Data stores between two controllers: host1 on controller1, host2 on controller2 so on
     - name: Mount NFS file systems on Oracle hosts
       mount:
         path: '{{ item.0 }}'
@@ -24,4 +23,18 @@
           - '{{ mount_points }}'
           - '{{ host_datastores_nfs }}'
       tags:
-        - mount_host_datastores
+        - ora_mount_points
+
+    - name: Change mount point ownership to oracle user
+      ansible.builtin.file:
+        path: '{{ item }}'
+        owner: '{{ oracle_user }}' 
+        group: '{{ oracle_install_group }}' 
+        mode: '0755'
+      become: true
+      with_items:
+        - '{{ mount_points }}'
+      tags:
+        - ora_mount_points
+
+

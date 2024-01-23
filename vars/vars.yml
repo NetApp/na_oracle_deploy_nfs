@@ -15,7 +15,7 @@
 # It is important to strictly follow the name convention or the automation will fail. 
 
 # NFS lif ip address to access NetApp storage pool retrieved from cloud dashboard
-nfs_lif: 172.21.126.155
+nfs_lif: 172.30.136.68
 
 # Client granted to access NetApp storage pool (generally the DB client in VPC CIDR range)
 client_match: 172.21.126.0/24

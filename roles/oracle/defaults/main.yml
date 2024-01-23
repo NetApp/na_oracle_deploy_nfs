@@ -10,7 +10,7 @@ ora_version_num: 19.0.0
 
 # Installation folder
 installation_folder: '{{ oracle_home }}'
-installer_dir: /u01/archive
+installer_dir: /tmp/archive
 db_patch: '{{ installer_dir }}/34765931'
 installer_archives:
   - "LINUX.X64_193000_db_home.zip"

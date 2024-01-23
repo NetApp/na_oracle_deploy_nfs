@@ -6,21 +6,35 @@
 # ----------------------------------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 - block:
-    - name: Create folder for Oracle installation files
+    - name: Create mount points for NFS file systems / Mount NFS file systems on Oracle hosts
+      include_tasks: oracle_mount_points.yml
+      tags:
+        - cra_mount_points
+
+    - name: Verify mount points
+      include_tasks: verify_mounts.yml
+      tags:
+        - cra_mount_points
+
+    - name: Create dirs for Oracle installation 
       file:
         state: directory
         path: '{{ installation_folder }}'
         owner: '{{ oracle_user }}'
         group: '{{ oracle_install_group }}'
       become: true
+      tags:
+        - ora_dirs
 
-#    - name: Create folder for installer files
-#      file:
-#  state: directory
-#  path: '{{ installer_dir }}'
-#  owner: '{{ oracle_user }}'
-#  group: '{{ oracle_install_group }}'
-#become: true
+    - name: Create folder for installer files
+      file:
+        state: directory
+        path: '{{ installer_dir }}'
+        owner: '{{ oracle_user }}'
+        group: '{{ oracle_install_group }}'
+      become: true
+      tags:
+        - ora_dirs
 
     - name: Unpack Oracle 19c installer files
       ansible.builtin.unarchive:
@@ -72,7 +86,6 @@
         - gen_db_install_rsp
 
     - name: Set ASSUME_DISTID to OL7
-#      when: ansible_facts ['distribution_major_version'] == "8"
       ansible.builtin.replace:
         path: "{{ oracle_home }}/cv/admin/cvu_config"
         regexp: '#CV_ASSUME_DISTID=OEL5'

@@ -1,20 +1,8 @@
 # ----------------------------------------------------------------------------------------------------------------------
-# ----------------------------------------------------------------------------------------------------------------------
 # Configure to automatically shutdown Oracle database instances and listeners when OS is rebooted.
 # Configure to automatically startup Oracle database instances and listeners when OS is rebooted.
 # ----------------------------------------------------------------------------------------------------------------------
-# ----------------------------------------------------------------------------------------------------------------------
 - block:
-    - name: Update oratab to start oracle_sid
-      when: db_instance == "SI"
-      lineinfile:
-        dest: /etc/oratab
-        regexp: "^{{ oracle_sid }}:{{ oracle_home }}:N"
-        line: "{{ oracle_sid }}:{{ oracle_home }}:Y"
-      become: true
-      tags:
-        - ora_update_oratab
-
     - name: Create DB start/shutdown script for each instance sid
       template:
         src: "dbora.{{ ora_version }}"
