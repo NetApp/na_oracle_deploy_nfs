@@ -15,6 +15,7 @@
       include_tasks: verify_mounts.yml
       tags:
         - cra_mount_points
+        - verify_nfs_mounts
 
     - name: Create dirs for Oracle installation 
       file:

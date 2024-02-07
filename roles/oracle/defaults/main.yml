@@ -57,3 +57,5 @@ recovery_location: '{{ oracle_reco }}'
 
 log_archive_mode: true
 listener_port: 1521
+em_configuration: DBEXPRESS
+em_express_port: 5500

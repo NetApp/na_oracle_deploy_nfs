@@ -259,7 +259,7 @@ oracleHomeUserPassword=
 # Default value : NONE
 # Mandatory     : No
 #-----------------------------------------------------------------------------
-emConfiguration=
+emConfiguration={{ em_configuration }}
 
 #-----------------------------------------------------------------------------
 # Name          : emExpressPort
@@ -270,7 +270,7 @@ emConfiguration=
 # Mandatory     : No, will be picked up from DBEXPRESS_HTTPS_PORT env variable
 #                 or auto generates a free port between 5500 and 5599
 #-----------------------------------------------------------------------------
-emExpressPort=
+emExpressPort={{ em_express_port }}
 
 #-----------------------------------------------------------------------------
 # Name          : runCVUChecks

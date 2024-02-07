@@ -4,9 +4,10 @@
 # ----------------------------------------------------------------------------------------------------------------------
 - block:
     - name: Shutdown Oracle listener
-      shell: "source /home/{{ oracle_user }}/.bash_profile && lsnrctl stop listener"
+      shell: "source /home/{{ oracle_user }}/.bash_profile && lsnrctl stop listener.{{ oracle_sid }}"
       become: true
       become_user: '{{ oracle_user }}'
+      ignore_errors: true
       tags:
         - ora_stop_lsnr
 
@@ -28,6 +29,19 @@
       ignore_errors: true
       tags:
         - ora_drop_db
+
+    - name: Remove Oracle files in NFS mount
+      ansible.builtin.file:
+        path: '{{ item }}'
+        state: absent
+      become: true
+      with_items:
+        - '{{ oracle_base }}'
+        - '{{ oracle_data }}'
+        - '{{ oracle_reco }}'
+        - '{{ inventory_location }}'
+      tags:
+        - ora_del_files
 
     - name: Remove Oracle files in root 
       ansible.builtin.file:
