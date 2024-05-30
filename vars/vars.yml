@@ -1,6 +1,6 @@
 ######################################################################
 ###### Oracle 19c deployment user configuration variables       ######
-###### Consolidate all variables from ANF, linux and oracle     ######
+###### Consolidate all variables from ONTAP, linux and oracle   ######
 ######                      AJC 01/19/2024                      ######
 ######################################################################
 
@@ -8,21 +8,19 @@
 ### ANF env specific config variables   ###
 ###########################################
 
-# Prerequisite to create three volumes in NetApp storage pool from cloud dashboard with following naming convention: 
-# db_hostname-u01 - Oracle binary
-# db_hostname-u02 - Oracle data
-# db_hostname-u03 - Oracle redo
-# It is important to strictly follow the name convention or the automation will fail. 
+# Prerequisite to create three volumes in NetApp ONTAP storage from System Manager or cloud dashboard with following naming convention:
+# db_hostname_u01 - Oracle binary
+# db_hostname_u02 - Oracle data
+# db_hostname_u03 - Oracle redo
+# It is important to strictly follow the name convention or the automation will fail.
 
-# NFS lif ip address to access database volumes in ANF storage pool (retrievable from cloud dashboard)
-nfs_lif: 172.30.136.68
 
 ###########################################
 ### Linux env specific config variables ###
 ###########################################
 
-redhat_sub_username: acao@netapp.com	       	
-redhat_sub_password: "NetApp!234"
+redhat_sub_username: XXXXXXXX	       	
+redhat_sub_password: XXXXXXXX
 
 
 ####################################################
@@ -33,4 +31,4 @@ redhat_sub_password: "NetApp!234"
 db_domain: solutions.netapp.com
 
 # Set initial password for all required Oracle passwords. Change them after installation.
-initial_pwd_all: NetApp!23
+initial_pwd_all: XXXXXXXX

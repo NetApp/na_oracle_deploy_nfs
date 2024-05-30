@@ -1,4 +1,4 @@
 #Oracle hosts
 [oracle]
-ora-01 ansible_host=20.225.133.156 ansible_ssh_private_key_file=ora-01.pem
-ora-02 ansible_host=104.210.145.58 ansible_ssh_private_key_file=ora-02.pem
+ora_01 ansible_host=10.61.180.6 ansible_ssh_private_key_file=ora_01.pem
+ora_02 ansible_host=10.61.180.8 ansible_ssh_private_key_file=ora_02.pem
