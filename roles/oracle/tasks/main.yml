@@ -10,9 +10,8 @@
         - software_only_install
         - gen_db_install_rsp
         - install_19c
-        - cra_mount_points
+        - cra_mount
         - ora_dirs
-        - verify_nfs_mounts
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Create Oracle listener using netca configuration utility

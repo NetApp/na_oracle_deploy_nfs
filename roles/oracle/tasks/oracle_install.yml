@@ -17,23 +17,8 @@
         - cra_mount_points
         - verify_nfs_mounts
 
-    - name: Create dirs for Oracle installation 
-      file:
-        state: directory
-        path: '{{ installation_folder }}'
-        owner: '{{ oracle_user }}'
-        group: '{{ oracle_install_group }}'
-      become: true
-      tags:
-        - ora_dirs
-
-    - name: Create folder for installer files
-      file:
-        state: directory
-        path: '{{ installer_dir }}'
-        owner: '{{ oracle_user }}'
-        group: '{{ oracle_install_group }}'
-      become: true
+    - name: Create dirs for Oracle installation
+      include_tasks: oracle_dirs.yml
       tags:
         - ora_dirs
 

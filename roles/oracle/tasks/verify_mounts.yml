@@ -10,5 +10,5 @@
         msg: NFS shares not mounted correctly!
       when: nfs_lif not in result.stdout
   tags:
-    - verify_nfs_mounts
+    - ora_mount_points
  
