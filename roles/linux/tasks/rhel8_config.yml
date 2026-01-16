@@ -1,32 +1,53 @@
 ---
 - block:
 # Register RedHat subscription linked to a user account
-    - name: Register subscriptions for RedHat Server
-      community.general.redhat_subscription:
-        state: present
-        username: '{{ redhat_sub_username }}'
-        password: '{{ redhat_sub_password }}'
-        auto_attach: true
-      become: true
-      tags:
-        - register_subscription_el8
+#    - name: Register subscriptions for RedHat Server
+#      community.general.redhat_subscription:
+#        state: present
+#        username: '{{ redhat_sub_username }}'
+#        password: '{{ redhat_sub_password }}'
+#        auto_attach: true
+#      become: true
+#      tags:
+#        - register_subscription_el8
 
     - name: Copy Oracle 19c preinstall rpm file to Oracle inventory host
       ansible.builtin.copy:
-        src: "oracle-database-preinstall-19c-1.0-2.el8.x86_64.rpm"
+        src: "{{ oracle_database_preinstall_19c_el8 }}"
         dest: /tmp
       become: true
+      when: ora_version == "19c"
       tags:
         - cp_preinstall-19c_rpm_el8
 
     - name: Install Oracle 19c preinstall rpm on Oracle inventory host
       yum:
-        name: "/tmp/oracle-database-preinstall-19c-1.0-2.el8.x86_64.rpm"
+        name: "/tmp/{{ oracle_database_preinstall_19c_el8 }}"
         state: present 
         disable_gpg_check: yes
       become: true
+      when: ora_version == "19c"
       tags: 
         - inst_preinstall-19c_rpm_el8
+
+    - name: Copy Oracle 21c preinstall rpm file to Oracle inventory host
+      ansible.builtin.copy:
+        src: "{{ oracle_database_preinstall_21c_el8 }}"
+        dest: /tmp
+      become: true
+      when: ora_version == "21c"
+      tags:
+        - cp_preinstall-21c_rpm_el8
+
+    - name: Install Oracle 21c preinstall rpm on Oracle inventory host
+      yum:
+        name: "/tmp/{{ oracle_database_preinstall_21c_el8 }}"
+        state: present
+        disable_gpg_check: yes
+      become: true
+      when: ora_version == "21c"
+      tags:
+        - inst_preinstall-21c_rpm_el8
 
 # Copy over compat-libcap1-1.10 rpm to oracle inventory host
     - name: Copy compat-libcap1-1.10 to Oracle inventory host

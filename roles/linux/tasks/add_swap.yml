@@ -2,28 +2,28 @@
 #Add swap space to DB server if not exist  
 - block:
     - name: Create swap file
-      command: dd if=/dev/zero of=/mnt/swapfile bs=128M count={{ swap_blocks }}
+      command: dd if=/dev/zero of=/root/swapfile bs=128M count={{ swap_blocks }}
       when: ansible_swaptotal_mb < 1
       become: true
       tags:
         - cre_swap_file
 
-    - name: Change mnt/swapfile permission
-      command: chmod 600 /mnt/swapfile
+    - name: Change swapfile permission
+      command: chmod 600 /root/swapfile
       when: ansible_swaptotal_mb < 1
       become: true
       tags:
         - chmod_swap_file
 
     - name: Set up a Linux swap area
-      command: mkswap /mnt/swapfile
+      command: mkswap /root/swapfile
       when: ansible_swaptotal_mb < 1
       become: true
       tags:
         - mkswap_swap_file
 
     - name: Make the swap file available
-      command: swapon /mnt/swapfile
+      command: swapon /root/swapfile
       when: ansible_swaptotal_mb < 1
       become: true
       tags:
@@ -32,7 +32,7 @@
     - name: Start the swap file at boot
       lineinfile:
         path: /etc/fstab
-        line: /mnt/swapfile swap swap defaults 0 0 
+        line: /root/swapfile swap swap defaults 0 0 
         create: yes
       become: true
       when: ansible_swaptotal_mb < 1

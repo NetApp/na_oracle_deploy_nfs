@@ -3,19 +3,20 @@
 ### DB default installation and configuraton variables ###
 ##########################################################
 
-# Set Oracle version
-ora_version: 19c
-# Set Oracle version number for Oracle home directory
-ora_version_num: 19.0.0
-
 # Installation folder
 installation_folder: '{{ oracle_home }}'
 installer_dir: /tmp/archive
-db_patch: '{{ installer_dir }}/34765931'
-installer_archives:
+installer_archives_19c:
   - "LINUX.X64_193000_db_home.zip"
   - "p34765931_190000_Linux-x86-64.zip"
   - "p6880880_190000_Linux-x86-64.zip"
+db_patch_19c: '{{ installer_dir }}/34765931'
+
+installer_archives_21c:
+  - "LINUX.X64_213000_db_home.zip"
+  - "p38068980_210000_Linux-x86-64.zip"
+  - "p6880880_210000_Linux-x86-64.zip"
+db_patch_21c: '{{ installer_dir }}/38068980'
 
 install_option: INSTALL_DB_SWONLY
 inventory_group: '{{ oracle_install_group }}'

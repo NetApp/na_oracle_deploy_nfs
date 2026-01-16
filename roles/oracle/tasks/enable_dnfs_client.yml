@@ -14,12 +14,23 @@
         mode: 0755
       become: true
 
-    - name: Enable oracle dnfs - Copy nfsodm lib file to odm directory
+    - name: Enable oracle 19c dnfs - Copy nfsodm lib file to odm directory
       ansible.builtin.copy:
         src: "{{ oracle_home }}/lib/libnfsodm19.so"
         dest: "{{ oracle_home }}/rdbms/lib/odm"
         remote_src: true
       become: true
       become_user: '{{ oracle_user }}'
+      when: ora_version == "19c"
+
+    - name: Enable oracle 21c dnfs - Copy nfsodm lib file to odm directory
+      ansible.builtin.copy:
+        src: "{{ oracle_home }}/lib/libnfsodm.so"
+        dest: "{{ oracle_home }}/rdbms/lib/odm"
+        remote_src: true
+      become: true
+      become_user: '{{ oracle_user }}'
+      when: ora_version == "21c"
+
   tags:
     - enable_dnfs_client

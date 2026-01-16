@@ -21,7 +21,7 @@
 
     - name: Copy Oracle 19c preinstall rpm file to Oracle inventory host
       ansible.builtin.copy:
-        src: "oracle-database-preinstall-19c-1.0-3.el7.x86_64.rpm"
+        src: "{{ oracle-database-preinstall-19c.el7.rpm }}"
         dest: /tmp
       become: true
       tags:
@@ -29,7 +29,7 @@
 
     - name: Install Oracle 19c preinstall rpm on Oracle inventory host
       yum:
-        name: "/tmp/oracle-database-preinstall-19c-1.0-3.el7.x86_64.rpm"
+        name: "/tmp/{{ oracle-database-preinstall-19c.el7.rpm }}"
         state: present 
         disable_gpg_check: yes
       become: true

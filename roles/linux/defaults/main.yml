@@ -2,8 +2,12 @@
 ### Linux default configuration variables ###
 #############################################
 
-# Set DB version specific OL rpm: [ oracle-database-server-12cR2-preinstall | oracle-database-preinstall-19c ]
-preinstall_rpm: oracle-database-preinstall-19c
+# Set DB version specific preinstall rpm
+oracle_database_preinstall_19c_el7: oracle-database-preinstall-19c-1.0-3.el7.x86_64.rpm
+oracle_database_preinstall_19c_el8: oracle-database-preinstall-19c-1.0-2.el8.x86_64.rpm
+oracle_database_preinstall_21c_el8: oracle-database-preinstall-21c-1.0-1.el8.x86_64.rpm
+
+#preinstall_rpm: oracle-database-preinstall-19c
 
 # Oracle storage based on storage type: FS [ oracle_base: /u01/app/oracle, oracle_data:/u02/oradata, oracle_reco:/u03/orareco ]; 
 oracle_base: /u01/app/oracle
@@ -12,11 +16,6 @@ oracle_reco: /u03/orareco
 
 oracle_user: oracle
 oracle_install_group: oinstall
-
-host_datastores_nfs:
-  - {vol_name: "{{ inventory_hostname}}_u01", lif: "{{ nfs_lif }}"}
-  - {vol_name: "{{ inventory_hostname}}_u02", lif: "{{ nfs_lif }}"}
-  - {vol_name: "{{ inventory_hostname}}_u03", lif: "{{ nfs_lif }}"}
 
 mount_points:
   - /u01
@@ -31,4 +30,4 @@ hugepages_nr:
 java_version: java-11-openjdk
 
 # Add swap if none detected, default 16G
-swap_blocks: 128
+swap_blocks: 120

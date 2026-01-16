@@ -12,7 +12,7 @@
       become: true
       become_user: '{{ oracle_user }}'
       tags:
-        - gen_dbca_rsp
+        - ora_dbca_rsp
 
     - name: Generate response file for dbca for single instance Oracle setup
       template:
@@ -21,11 +21,11 @@
       become: true
       become_user: '{{ oracle_user }}'
       tags:
-        - gen_dbca_rsp
+        - ora_dbca_rsp
 
     - name: Create database for single Oracle instance
       command: "{{ oracle_home }}/bin/dbca -silent -createDatabase -responseFile {{ installation_folder }}/dbca.rsp"
       become: true
       become_user: '{{ oracle_user }}'
   tags:
-    - create_database
+    - ora_create_database

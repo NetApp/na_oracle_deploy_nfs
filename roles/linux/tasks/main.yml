@@ -26,6 +26,8 @@
         - register_subscription_el8
         - cp_preinstall-19c_rpm_el8
         - inst_preinstall-19c_rpm_el8
+        - cp_preinstall-21c_rpm_el8
+        - inst_preinstall-21c_rpm_el8
         - cp_compat-libcap1-1.10_el8
         - inst_compat-libcap1-1.10_el8
 

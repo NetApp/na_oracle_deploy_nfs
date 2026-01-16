@@ -7,7 +7,7 @@
 - block:
     - name: Copy pdb save state script to oracle host
       template:
-        src: "save_state.{{ ora_version }}"
+        src: "save_state"
         dest: "{{ installer_dir }}/save_state.sql"
       become: true
       become_user: '{{ oracle_user }}'

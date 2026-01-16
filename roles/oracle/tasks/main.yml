@@ -7,11 +7,13 @@
     - name: Oracle software only install
       include_tasks: oracle_install.yml
       tags:
-        - software_only_install
-        - gen_db_install_rsp
-        - install_19c
-        - cra_mount
+        - ora_mount_points
         - ora_dirs
+        - ora_install_rsp
+        - ora_install_19c
+        - ora_install_21c
+        - ora_install_root
+        - ora_software_only_install
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Create Oracle listener using netca configuration utility
@@ -20,8 +22,8 @@
     - name: Create Oracle listener
       include_tasks: create_listener.yml
       tags:
-        - create_listener
-        - gen_netca_rsp
+        - ora_netca_rsp
+        - ora_create_listener
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Create Oracle database instance from template using dbca utility
@@ -30,8 +32,8 @@
     - name: Create Oracle database
       include_tasks: create_database.yml
       tags:
-        - create_database
-        - gen_dbca_rsp
+        - ora_dbca_rsp
+        - ora_create_database
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Configure oracle user environment to set SID, ORACLE_HOME, PATH
@@ -76,11 +78,11 @@
     - name: Relocate online log files to log volume
       include_tasks: oracle_move_log.yml
       tags:
-        - ora_relocate_log
         - ora_log_script
         - ora_move_log
         - ora_rename_log
         - ora_update_log
+        - ora_relocate_log
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Configure to automatically shutdown Oracle database instances and listeners before OS is rebooted.

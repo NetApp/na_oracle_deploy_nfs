@@ -78,7 +78,7 @@ LISTENER_NUMBER=1
 # The values for listener are:
 # "LISTENER","LISTENER1","LISTENER2","LISTENER3", ...
 # A typical install sets only "LISTENER"
-LISTENER_NAMES={"LISTENER.{{ oracle_sid }}"}
+LISTENER_NAMES={"LISTENER"}
 
 #LISTENER_PROTOCOLS;StringList;list of listener addresses (protocols and parameters separated by semicolons)
 # The possible values for listener protocols are:
@@ -89,7 +89,7 @@ LISTENER_NAMES={"LISTENER.{{ oracle_sid }}"}
 LISTENER_PROTOCOLS={"TCP;{{ listener_port }}"}
 
 #LISTENER_START;String;name of the listener to start, in double quotes
-LISTENER_START=""LISTENER.{{ oracle_sid }}""
+LISTENER_START=""LISTENER""
 
 #NAMING_METHODS;StringList;list of naming methods
 # The possible values for naming methods are:

@@ -1,21 +1,19 @@
 ---
 # ----------------------------------------------------------------------------------------------------------------------
-# ----------------------------------------------------------------------------------------------------------------------
 # DB software only installation tasks block
-# Execute 19.3 base installer and applied 19.8 patch in single installation
-# ----------------------------------------------------------------------------------------------------------------------
+# Execute 19.3 base installer and apply 19.8 patch in single installation
+# 01/16/2026 add 21c support to install 21.3 base and apply 19.19 patch
 # ----------------------------------------------------------------------------------------------------------------------
 - block:
     - name: Create mount points for NFS file systems / Mount NFS file systems on Oracle hosts
       include_tasks: oracle_mount_points.yml
       tags:
-        - cra_mount_points
+        - ora_mount_points
 
     - name: Verify mount points
       include_tasks: verify_mounts.yml
       tags:
-        - cra_mount_points
-        - verify_nfs_mounts
+        - ora_mount_points
 
     - name: Create dirs for Oracle installation
       include_tasks: oracle_dirs.yml
@@ -24,11 +22,21 @@
 
     - name: Unpack Oracle 19c installer files
       ansible.builtin.unarchive:
-        src: "{{ installer_dir }}/{{ installer_archives[0] }}"
+        src: "{{ installer_dir }}/{{ installer_archives_19c[0] }}"
         dest: "{{ installation_folder }}/"
         remote_src: yes
       become: true
       become_user: '{{ oracle_user }}'
+      when: ora_version == "19c"
+
+    - name: Unpack Oracle 21c installer files
+      ansible.builtin.unarchive:
+        src: "{{ installer_dir }}/{{ installer_archives_21c[0] }}"
+        dest: "{{ installation_folder }}/"
+        remote_src: yes
+      become: true
+      become_user: '{{ oracle_user }}'
+      when: ora_version == "21c"
 
     - name: Delete existing OPatch directory in oracle home
       ansible.builtin.file:
@@ -39,19 +47,39 @@
 
     - name: Extract current version of OPatch files - p6880880
       ansible.builtin.unarchive:
-        src: "{{ installer_dir }}/{{ installer_archives[2] }}"
+        src: "{{ installer_dir }}/{{ installer_archives_19c[2] }}"
         dest: "{{ oracle_home }}/"
         remote_src: yes
       become: true
       become_user: '{{ oracle_user }}'
-     
-    - name: Unpack DB 19.8 RU patch files
+      when: ora_version == "19c"
+
+    - name: Extract current version of OPatch files - p6880880
       ansible.builtin.unarchive:
-        src: "{{ installer_dir }}/{{ installer_archives[1] }}"
+        src: "{{ installer_dir }}/{{ installer_archives_21c[2] }}"
+        dest: "{{ oracle_home }}/"
+        remote_src: yes
+      become: true
+      become_user: '{{ oracle_user }}'
+      when: ora_version == "21c"
+     
+    - name: Unpack 19c DB RU patch files
+      ansible.builtin.unarchive:
+        src: "{{ installer_dir }}/{{ installer_archives_19c[1] }}"
         dest: "{{ installer_dir }}/"
         remote_src: yes
       become: true
       become_user: '{{ oracle_user }}'
+      when: ora_version == "19c"
+
+    - name: Unpack 21c DB RU patch files
+      ansible.builtin.unarchive:
+        src: "{{ installer_dir }}/{{ installer_archives_21c[1] }}"
+        dest: "{{ installer_dir }}/"
+        remote_src: yes
+      become: true
+      become_user: '{{ oracle_user }}'
+      when: ora_version == "21c"
 
     - name: Generate a target file at template dest to work around 'invalid selinux context' issue
       file:
@@ -60,7 +88,7 @@
       become: true
       become_user: '{{ oracle_user }}'
       tags:
-        - gen_db_install_rsp
+        - ora_install_rsp
 
     - name: Generate the response file for software only installation
       ansible.builtin.template:
@@ -69,7 +97,7 @@
       become: true
       become_user: '{{ oracle_user }}'
       tags:
-        - gen_db_install_rsp
+        - ora_install_rsp
 
     - name: Set ASSUME_DISTID to OL7
       ansible.builtin.replace:
@@ -78,26 +106,38 @@
         replace: 'CV_ASSUME_DISTID=OL7'
       become: true
       become_user: '{{ oracle_user }}'
+      when: ora_version == "19c"
+      tags:
+        - ora_install_19c
    
     - name: Install oracle software 19c
       when: ora_version == "19c"
-      command: "{{ installation_folder}}/runInstaller -applyRU {{db_patch}} -silent -ignorePrereqFailure -responseFile {{ installation_folder }}/db_install.rsp"
+      command: "{{ installation_folder}}/runInstaller -applyRU {{ db_patch_19c }} -silent -ignorePrereqFailure -responseFile {{ installation_folder }}/db_install.rsp"
       become: true
       become_user: '{{ oracle_user }}'
       ignore_errors: yes
       tags:
-        - install_19c
+        - ora_install_19c
+
+    - name: Install oracle software 21c
+      when: ora_version == "21c"
+      command: "{{ installation_folder}}/runInstaller -applyRU {{ db_patch_21c }} -silent -ignorePrereqFailure -responseFile {{ installation_folder }}/db_install.rsp"
+      become: true
+      become_user: '{{ oracle_user }}'
+      ignore_errors: yes
+      tags:
+        - ora_install_21c
 
     - name: Execute Inventory root command
       command: "{{ inventory_location }}/orainstRoot.sh"
       become: true
       tags:
-        - install_19c
+        - ora_install_root
 
     - name: Execute DB home root command
       command: "{{ oracle_home }}/root.sh"
       become: true
       tags:
-        - install_19c
+        - ora_install_root
   tags:
-    - software_only_install
+    - ora_software_only_install
