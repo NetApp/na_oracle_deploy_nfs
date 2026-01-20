@@ -3,41 +3,24 @@
 # Configure to automatically startup Oracle database instances and listeners when OS is rebooted.
 # ----------------------------------------------------------------------------------------------------------------------
 - block:
-    - name: Create DB start/shutdown script for each instance sid
+    - name: Create DB start/shutdown systemd service script for each instance sid
       template:
-        src: "dbora"
-        dest: "/etc/init.d/dbora.{{ oracle_sid }}"
-        group: '{{ osdba_group }}'
-        mode: 0750
+        src: "ora_systemd"
+        dest: "/etc/systemd/system/oracle_{{ oracle_sid }}.service }}"
+        mode: 0644
       become: true
 
-    - name: Create symbolic link to rc0.d to shut down DB
-      ansible.builtin.file:
-        src: "/etc/init.d/dbora.{{ oracle_sid }}"
-        dest: "/etc/rc.d/rc0.d/K01dbora.{{ oracle_sid }}"
-        state: link
+    - name: Reload and start service demon
+      ansible.builtin.systemd_service:
+        name: oracle_{{ oracle_sid }}.service
+        state: started
+        enabled: true
+        daemon_reload: true 
       become: true
-
-    - name: Create symbolic link to rcX.d to startup DB at runlevel 3 and 5
-      ansible.builtin.file:
-        src: "/etc/init.d/dbora.{{ oracle_sid }}"
-        dest: "/etc/rc.d/rc{{ item }}.d/S99dbora.{{ oracle_sid }}"
-        state: link
-      become: true
-      loop:
-        - 3
-        - 5
-
-#    - name: Disable default listener startup from dbstart script
-#      ansible.builtin.replace:
-#        path: "{{ oracle_home }}/bin/dbstart"
-#        regexp: '^(?=.*?\bORACLE_HOME\b)(?=.*?\bstart\b)(?=.*?\bLOG\b).*$'
-#        replace: '#    $ORACLE_HOME/bin/lsnrctl start >> $LOG 2>&1 &'
-#      become: true
-#      become_user: '{{ oracle_user }}'
 
     - name: Reboot Oracle server host
       reboot:
       become: true
+
   tags:
     - enable_db_start_shut

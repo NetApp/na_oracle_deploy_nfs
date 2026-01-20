@@ -1,0 +1,16 @@
+[Unit]
+Description=Oracle Database Start/Stop Service
+After=network.target u01.mount u02.mount u03.mount
+RequiresMountsFor=/u01 /u02 /u03
+
+[Service]
+Type=forking
+ExecStart={{ oracle_home }}/bin/dbstart {{ oracle_home }}
+ExecStop={{ oracle_home }}/bin/dbshut {{ oracle_home }}
+User={{ oracle_user }}
+Group={{ osdba_group }}
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+
