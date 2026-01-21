@@ -4,7 +4,7 @@
 # ----------------------------------------------------------------------------------------------------------------------
 - block:
     - name: Shutdown Oracle listener
-      shell: "source /home/{{ oracle_user }}/.bash_profile && lsnrctl stop listener.{{ oracle_sid }}"
+      shell: "source /home/{{ oracle_user }}/.bash_profile && lsnrctl stop listener"
       become: true
       become_user: '{{ oracle_user }}'
       ignore_errors: true
@@ -63,5 +63,30 @@
           - '{{ mount_points }}'
       tags:
         - ora_umount_vols
+
+    - name: Stop and disable the Oracle service
+      ansible.builtin.systemd_service:
+        name: oracle_{{ oracle_sid }}.service
+        state: stopped
+        enabled: false
+      become: true
+      tags:
+        - ora_del_systemd
+
+    - name: Delete the systemd unit file
+      ansible.builtin.file:
+        path: "/etc/systemd/system/oracle_{{ oracle_sid }}.service"
+        state: absent
+      become: true
+      tags:
+        - ora_del_systemd
+
+    - name: Reload systemd daemons to reflect changes
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+      become: true
+      tags:
+        - ora_del_systemd
+
   tags:
     - ora_remove

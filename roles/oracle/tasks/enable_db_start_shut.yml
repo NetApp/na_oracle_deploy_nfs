@@ -6,7 +6,7 @@
     - name: Create DB start/shutdown systemd service script for each instance sid
       template:
         src: "ora_systemd"
-        dest: "/etc/systemd/system/oracle_{{ oracle_sid }}.service }}"
+        dest: "/etc/systemd/system/oracle_{{ oracle_sid }}.service"
         mode: 0644
       become: true
 
