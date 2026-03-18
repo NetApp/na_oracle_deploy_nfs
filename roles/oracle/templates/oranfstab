@@ -1,0 +1,7 @@
+server: NetApp
+local: {{ host_ip }}
+path: {{ nfs_lif }}
+export: {{ inventory_hostname}}_u01 mount: {{ mount_points[0] }}
+export: {{ inventory_hostname}}_u02 mount: {{ mount_points[1] }}
+export: {{ inventory_hostname}}_u03 mount: {{ mount_points[2] }}
+

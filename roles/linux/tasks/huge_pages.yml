@@ -6,6 +6,7 @@
         echo never > /sys/kernel/mm/transparent_hugepage/enabled
         echo never > /sys/kernel/mm/transparent_hugepage/defrag
       become: true
+      when: ora_version != "26ai"
       tags:
         - disable_thp
 
@@ -22,6 +23,7 @@
             echo never > /sys/kernel/mm/transparent_hugepage/defrag
           fi
       become: true
+      when: ora_version != "26ai"
       tags:
         - disable_thp
 

@@ -1,8 +1,8 @@
-######################################################################
-###### Oracle 19c/21c deployment user configuration variables   ######
-###### Consolidate all variables from ONTAP, linux and oracle   ######
-######                      AJC 01/16/2026                      ######
-######################################################################
+###########################################################################
+###### Oracle 19c/21c/26ai deployment user configuration variables   ######
+###### Consolidate all variables from ONTAP, linux and oracle        ######
+######                      AJC 03/18/2026                           ######
+###########################################################################
 
 ###########################################
 ### ONTAP env specific config variables ###
@@ -15,9 +15,9 @@
 # It is important to strictly follow the name convention or the automation will fail.
 
 host_datastores_nfs:
-  - {vol_name: "{{ inventory_hostname}}-u01", lif: "{{ nfs_lif }}"}
-  - {vol_name: "{{ inventory_hostname}}-u02", lif: "{{ nfs_lif }}"}
-  - {vol_name: "{{ inventory_hostname}}-u03", lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}_u01", lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}_u02", lif: "{{ nfs_lif }}"}
+  - {vol_name: "{{ inventory_hostname}}_u03", lif: "{{ nfs_lif }}"}
 
 ###########################################
 ### Linux env specific config variables ###
@@ -31,13 +31,13 @@ redhat_sub_password: "NetApp!234"
 ### DB env specific install and config variables ###
 ####################################################
 
-# Database version: support 19c and 21c, 19c|19.0.0 or 21c|21.0.0
-ora_version: 21c
-ora_version_num: 21.0.0
+# Database version: support 19c, 21c, and 26ai, 19c|19.0.0, 21c|21.0.0, or 26ai|23.0.0.0
+ora_version: 26ai
+ora_version_num: 23.0.0.0
 
 # Set initial password for all required Oracle passwords. Change them after installation.
 initial_pwd_all: "NetApp!23"
 
 # Database domain name
-db_domain: cvs-pm-host-1p.internal
+db_domain: nsol.netapp.com
 

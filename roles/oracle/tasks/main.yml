@@ -9,9 +9,13 @@
       tags:
         - ora_mount_points
         - ora_dirs
+        - ora_bin_unpack
+        - ora_opatch_undate
+        - ora_rpatch_unpack
         - ora_install_rsp
         - ora_install_19c
         - ora_install_21c
+        - ora_install_26ai
         - ora_install_root
         - ora_software_only_install
 
@@ -59,6 +63,7 @@
 # ----------------------------------------------------------------------------------------------------------------------
     - name: Enable instance archive mode
       include_tasks: enable_archive_mode.yml
+      when: log_archive_mode == true
       tags:
         - enable_archive_mode
 
@@ -69,6 +74,8 @@
     - name: Enable dnfs client 
       include_tasks: enable_dnfs_client.yml
       tags:
+        - ora_dnfs_config
+        - ora_dnfs_enable
         - enable_dnfs_client
 
 # ----------------------------------------------------------------------------------------------------------------------

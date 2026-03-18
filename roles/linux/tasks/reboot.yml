@@ -1,0 +1,17 @@
+---
+- block:
+    - name: Reboot host and send a message
+      ansible.builtin.reboot:
+        msg: "Rebooting machine in 5 seconds"
+      become: true
+      tags:
+        - host_reboot
+
+    - name: Pause 15 seconds to allow host to come up
+      ansible.builtin.pause:
+        seconds: 15
+      tags:
+        - host_pause
+
+  tags:
+    - reboot

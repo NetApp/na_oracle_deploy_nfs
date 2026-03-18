@@ -5,7 +5,7 @@
 # ----------------------------------------------------------------------------------------------------------------------
 # ----------------------------------------------------------------------------------------------------------------------
 - block:
-    - name: Enable oracle dNFS - create odm dir
+    - name: Enable oracle dnfs - create odm dir
       file:
         state: directory
         path: "{{ oracle_home }}/rdbms/lib/odm"
@@ -13,8 +13,21 @@
         group: '{{ oracle_install_group }}'
         mode: 0755
       become: true
+      tags:
+        - ora_dnfs_config
 
-    - name: Enable oracle 19c dnfs - Copy nfsodm lib file to odm directory
+    - name: Configure oranfstab
+      ansible.builtin.template:
+        src: oranfstab
+        dest: "/etc/oranfstab"
+        owner: '{{ oracle_user }}'
+        group: '{{ oracle_install_group }}'
+        mode: 0644
+      become: true
+      tags:
+        - ora_dnfs_config
+
+    - name: Enable oracle {{ ora_version }} dnfs - Copy nfsodm lib file to odm directory
       ansible.builtin.copy:
         src: "{{ oracle_home }}/lib/libnfsodm19.so"
         dest: "{{ oracle_home }}/rdbms/lib/odm"
@@ -22,8 +35,11 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "19c"
+      tags:
+        - ora_dnfs_enable
 
-    - name: Enable oracle 21c dnfs - Copy nfsodm lib file to odm directory
+
+    - name: Enable oracle {{ ora_version }} dnfs - Copy nfsodm lib file to odm directory
       ansible.builtin.copy:
         src: "{{ oracle_home }}/lib/libnfsodm.so"
         dest: "{{ oracle_home }}/rdbms/lib/odm"
@@ -31,6 +47,19 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "21c"
+      tags:
+        - ora_dnfs_enable
+
+    - name: Enable Oracle {{ ora_version }} dnfs - Copy nfsodm lib file to odm directory
+      ansible.builtin.copy:
+        src: "{{ oracle_home }}/lib/libnfsodm.so"
+        dest: "{{ oracle_home }}/rdbms/lib/odm"
+        remote_src: true
+      become: true
+      become_user: '{{ oracle_user }}'
+      when: ora_version == "26ai"
+      tags:
+        - ora_dnfs_enable
 
   tags:
     - enable_dnfs_client

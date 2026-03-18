@@ -20,7 +20,7 @@
       tags:
         - ora_dirs
 
-    - name: Unpack Oracle 19c installer files
+    - name: Unpack Oracle {{ ora_version }} installer files
       ansible.builtin.unarchive:
         src: "{{ installer_dir }}/{{ installer_archives_19c[0] }}"
         dest: "{{ installation_folder }}/"
@@ -28,8 +28,10 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "19c"
+      tags:
+        - ora_bin_unpack
 
-    - name: Unpack Oracle 21c installer files
+    - name: Unpack Oracle {{ ora_version }} installer files
       ansible.builtin.unarchive:
         src: "{{ installer_dir }}/{{ installer_archives_21c[0] }}"
         dest: "{{ installation_folder }}/"
@@ -37,6 +39,19 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "21c"
+      tags:
+        - ora_bin_unpack
+
+    - name: Unpack Oracle {{ ora_version }} installer files
+      ansible.builtin.unarchive:
+        src: "{{ installer_dir }}/{{ installer_archives_26ai[0] }}"
+        dest: "{{ installation_folder }}/"
+        remote_src: yes
+      become: true
+      become_user: '{{ oracle_user }}'
+      when: ora_version == "26ai"
+      tags:
+        - ora_bin_unpack
 
     - name: Delete existing OPatch directory in oracle home
       ansible.builtin.file:
@@ -44,8 +59,10 @@
         state: absent
       become: true
       become_user: '{{ oracle_user }}'
+      tags:
+        - ora_opatch_undate
 
-    - name: Extract current version of OPatch files - p6880880
+    - name: Extract {{ ora_version }} OPatch files - p6880880
       ansible.builtin.unarchive:
         src: "{{ installer_dir }}/{{ installer_archives_19c[2] }}"
         dest: "{{ oracle_home }}/"
@@ -53,8 +70,10 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "19c"
+      tags:
+        - ora_opatch_undate
 
-    - name: Extract current version of OPatch files - p6880880
+    - name: Extract {{ ora_version }} OPatch files - p6880880
       ansible.builtin.unarchive:
         src: "{{ installer_dir }}/{{ installer_archives_21c[2] }}"
         dest: "{{ oracle_home }}/"
@@ -62,8 +81,21 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "21c"
+      tags:
+        - ora_opatch_undate
+
+    - name: Extract {{ ora_version }} OPatch files - p6880880
+      ansible.builtin.unarchive:
+        src: "{{ installer_dir }}/{{ installer_archives_26ai[1] }}"
+        dest: "{{ oracle_home }}/"
+        remote_src: yes
+      become: true
+      become_user: '{{ oracle_user }}'
+      when: ora_version == "26ai"
+      tags:
+        - ora_opatch_undate
      
-    - name: Unpack 19c DB RU patch files
+    - name: Unpack {{ ora_version }} DB RU patch files
       ansible.builtin.unarchive:
         src: "{{ installer_dir }}/{{ installer_archives_19c[1] }}"
         dest: "{{ installer_dir }}/"
@@ -71,8 +103,10 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "19c"
+      tags:
+        - ora_rpatch_unpack
 
-    - name: Unpack 21c DB RU patch files
+    - name: Unpack {{ ora_version }} DB RU patch files
       ansible.builtin.unarchive:
         src: "{{ installer_dir }}/{{ installer_archives_21c[1] }}"
         dest: "{{ installer_dir }}/"
@@ -80,6 +114,8 @@
       become: true
       become_user: '{{ oracle_user }}'
       when: ora_version == "21c"
+      tags:
+        - ora_rpatch_unpack
 
     - name: Generate a target file at template dest to work around 'invalid selinux context' issue
       file:
@@ -90,7 +126,7 @@
       tags:
         - ora_install_rsp
 
-    - name: Generate the response file for software only installation
+    - name: Generate {{ ora_version }} response file for software only installation
       ansible.builtin.template:
         src: "db_install.rsp.{{ ora_version }}"
         dest: "{{ installation_folder }}/db_install.rsp"
@@ -110,7 +146,7 @@
       tags:
         - ora_install_19c
    
-    - name: Install oracle software 19c
+    - name: Install {{ ora_version }} oracle software 
       when: ora_version == "19c"
       command: "{{ installation_folder}}/runInstaller -applyRU {{ db_patch_19c }} -silent -ignorePrereqFailure -responseFile {{ installation_folder }}/db_install.rsp"
       become: true
@@ -119,7 +155,7 @@
       tags:
         - ora_install_19c
 
-    - name: Install oracle software 21c
+    - name: Install {{ ora_version }} oracle software 
       when: ora_version == "21c"
       command: "{{ installation_folder}}/runInstaller -applyRU {{ db_patch_21c }} -silent -ignorePrereqFailure -responseFile {{ installation_folder }}/db_install.rsp"
       become: true
@@ -127,6 +163,15 @@
       ignore_errors: yes
       tags:
         - ora_install_21c
+
+    - name: Install {{ ora_version }} oracle software
+      when: ora_version == "26ai"
+      command: "{{ installation_folder}}/runInstaller -silent -ignorePrereqFailure -responseFile {{ installation_folder }}/db_install.rsp"
+      become: true
+      become_user: '{{ oracle_user }}'
+      ignore_errors: yes
+      tags:
+        - ora_install_26ai
 
     - name: Execute Inventory root command
       command: "{{ inventory_location }}/orainstRoot.sh"

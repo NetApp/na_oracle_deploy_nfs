@@ -2,7 +2,7 @@
 #Add swap space to DB server if not exist  
 - block:
     - name: Create swap file
-      command: dd if=/dev/zero of=/root/swapfile bs=128M count={{ swap_blocks }}
+      command: dd if=/dev/zero of=/root/swapfile bs=8M count={{ swap_blocks }}
       when: ansible_swaptotal_mb < 1
       become: true
       tags:

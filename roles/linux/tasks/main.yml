@@ -1,19 +1,16 @@
 ---
 - block:
 # ----------------------------------------------------------------------------------------------------------------------
-# RedHat Linux 7 specific configuration
+# RedHat Linux 9 specific configuration
 # Register subscrtipion and install preinstall rpm for Oracle DB
 # ----------------------------------------------------------------------------------------------------------------------
-    - name: Configure RedHat 7 for Oracle DB installation
-      when: ansible_facts ['distribution'] == "RedHat" and ansible_facts ['distribution_major_version'] == "7"
-      include_tasks: rhel7_config.yml
+    - name: Configure RedHat 9 for Oracle DB installation
+      when: ansible_facts ['distribution'] == "RedHat" and ansible_facts ['distribution_major_version'] == "9"
+      include_tasks: rhel9_config.yml
       tags:
-        - register_subscription_el7
-        - enable_optional_rpms_el7
-        - cp_preinstall-19c_rpm_el7
-        - inst_preinstall-19c_rpm_el7
-        - inst_compat-libstdc++-33
-        - inst_gcc-c++
+        - register_subscription_el9
+        - cp_preinstall_rpm_el9
+        - inst_preinstall-19c_rpm_el9
 
 # ----------------------------------------------------------------------------------------------------------------------
 # RedHat Linux 8 specific configuration
@@ -91,9 +88,9 @@
       include_tasks: session_files.yml
 
 # ----------------------------------------------------------------------------------------------------------------------
-# Install jdk 1.8 as required by apps such as SnapCenter
+# Install jdk 11 as required by apps such as SnapCenter
 # ----------------------------------------------------------------------------------------------------------------------
-    - name:  Install jdk 1.8
+    - name:  Install jdk 11
       include_tasks: install_jdk.yml
       tags:
         - install_jdk-11
@@ -105,3 +102,12 @@
       include_tasks: add_swap.yml
       tags:
         - add_swap
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Reboot the host
+# ----------------------------------------------------------------------------------------------------------------------
+    - name: Reboot host and pause for 15 seconds
+      include_tasks: reboot.yml
+      tags:
+        - reboot
+

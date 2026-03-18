@@ -18,6 +18,11 @@ installer_archives_21c:
   - "p6880880_210000_Linux-x86-64.zip"
 db_patch_21c: '{{ installer_dir }}/38068980'
 
+installer_archives_26ai:
+  - "LINUX.X64_2326100_db_home.zip"
+  - "p6880880_230000_Linux-x86-64.zip"
+db_patch_26ai: 
+
 install_option: INSTALL_DB_SWONLY
 inventory_group: '{{ oracle_install_group }}'
 inventory_location: /u01/app/oraInventory
